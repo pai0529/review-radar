@@ -1,0 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+function toSlug(text: string) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^\w\u4e00-\u9fa5-]/g, "");
+}
+
+export default function Home() {
+  const [query, setQuery] = useState("");
+  const router = useRouter();
+
+  function handleSearch() {
+    if (!query.trim()) return;
+    router.push(`/review/${toSlug(query)}`);
+  }
+
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-black px-6 text-white">
+      <section className="w-full max-w-3xl text-center">
+        <div className="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-300">
+          AI 商品口碑搜尋引擎
+        </div>
+
+        <h1 className="text-5xl font-bold md:text-7xl">ReviewRadar</h1>
+
+        <p className="mx-auto mt-5 max-w-2xl text-zinc-400">
+          搜尋你想了解的商品或 App，AI 會整理多個平台的評論，產生客觀評分、優缺點與購買建議。
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 rounded-3xl border border-white/10 bg-white/10 p-4 backdrop-blur md:flex-row">
+          <input
+            className="flex-1 rounded-2xl bg-black/40 p-4 text-white outline-none placeholder:text-zinc-500"
+            placeholder="例如：Nike Air Force 1、ChatGPT Plus、iPhone"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleSearch();
+            }}
+          />
+
+          <button
+            onClick={handleSearch}
+            className="rounded-2xl bg-white px-8 py-4 font-bold text-black hover:bg-zinc-200"
+          >
+            搜尋評價
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}
